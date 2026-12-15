@@ -53,14 +53,14 @@
            <string>Expansion Settings</string>
           </property>
           <property name="icon">
-           <iconset theme="settings-3-line"/>
+           <iconset theme="settings-fill"/>
           </property>
          </widget>
         </item>
        </layout>
       </item>
       <item row="5" column="1">
-       <layout class="QHBoxLayout" name="horizontalLayout_4" stretch="1,0">
+       <layout class="QHBoxLayout" name="horizontalLayout_4" stretch="1,0,0">
         <item>
          <widget class="QSlider" name="bufferMS">
           <property name="minimum">
@@ -96,6 +96,16 @@
           </property>
          </widget>
         </item>
+        <item>
+         <widget class="QToolButton" name="resetBufferMS">
+          <property name="toolTip">
+           <string>Reset</string>
+          </property>
+          <property name="icon">
+           <iconset theme="restart-line"/>
+          </property>
+         </widget>
+        </item>
        </layout>
       </item>
       <item row="4" column="1">
@@ -109,7 +119,7 @@
            <string>Stretch Settings</string>
           </property>
           <property name="icon">
-           <iconset theme="settings-3-line"/>
+           <iconset theme="settings-fill"/>
           </property>
          </widget>
         </item>
@@ -173,6 +183,16 @@
          <widget class="QLabel" name="outputLatencyLabel">
           <property name="text">
            <string>0 ms</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="resetOutputLatencyMS">
+          <property name="toolTip">
+           <string>Reset</string>
+          </property>
+          <property name="icon">
+           <iconset theme="restart-line"/>
           </property>
          </widget>
         </item>
@@ -392,7 +412,9 @@
   <tabstop>syncMode</tabstop>
   <tabstop>stretchSettings</tabstop>
   <tabstop>bufferMS</tabstop>
+  <tabstop>resetBufferMS</tabstop>
   <tabstop>outputLatencyMS</tabstop>
+  <tabstop>resetOutputLatencyMS</tabstop>
   <tabstop>outputLatencyMinimal</tabstop>
   <tabstop>standardVolume</tabstop>
   <tabstop>resetStandardVolume</tabstop>

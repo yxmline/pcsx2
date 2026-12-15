@@ -17317,7 +17317,7 @@ SLES-51195:
     textureInsideRT: 1 # Fixes right side shadow lookup.
     halfPixelOffset: 5 # Fixes misaligned lighting and other effects.
 SLES-51196:
-  name: "Harry Potter e La Camera dei Secreti"
+  name: "Harry Potter e La Camera dei Segreti"
   region: "PAL-I"
   gameFixes:
     - EETimingHack # Fixes flickering textures.
@@ -17418,7 +17418,7 @@ SLES-51218:
     textureInsideRT: 1 # Fixes right side shadow lookup.
     halfPixelOffset: 5 # Fixes misaligned lighting and other effects.
 SLES-51219:
-  name: "Harry Potter ea Camara dos Segredos"
+  name: "Harry Potter e a Camara dos Segredos"
   region: "PAL-P"
   gameFixes:
     - EETimingHack # Fixes flickering textures.
@@ -22392,7 +22392,7 @@ SLES-53032:
     textureInsideRT: 1 # Fixes post-processing.
     targetPageRearranging: 1 # Fixes some post effects.
 SLES-53035:
-  name: "Masters of the Universe - He-Man - Defender of Greyskull"
+  name: "Masters of the Universe - He-Man - Defender of Grayskull"
   region: "PAL-E"
   compat: 5
 SLES-53036:
@@ -66607,7 +66607,7 @@ SLUS-20334:
   region: "NTSC-U"
   compat: 5
 SLUS-20335:
-  name: "Matt Hoffman's Pro BMX 2"
+  name: "Mat Hoffman's Pro BMX 2"
   region: "NTSC-U"
   compat: 5
 SLUS-20336:
@@ -70282,7 +70282,7 @@ SLUS-20993:
     nativeScaling: 1 # Fixes lighting positioning.
     autoFlush: 1 # Aligns ghosting.
 SLUS-20994:
-  name: "Full Metal Alchemist and The Broken Angel"
+  name: "Fullmetal Alchemist and The Broken Angel"
   region: "NTSC-U"
   compat: 5
 SLUS-20995:
@@ -71336,7 +71336,7 @@ SLUS-21165:
     nativeScaling: 1 # Fixes depth blur intensity.
     textureInsideRT: 1 # Fixes on screen garbage.
 SLUS-21166:
-  name: "Full Metal Alchemist 2 - Curse of the Crimson Elixir"
+  name: "Fullmetal Alchemist 2 - Curse of the Crimson Elixir"
   region: "NTSC-U"
   compat: 5
 SLUS-21168:
@@ -76048,7 +76048,7 @@ SLUS-28013:
     deinterlace: 9 # Game looks better with Adaptive BFF.
     halfPixelOffset: 4 # Improves offset blur.
 SLUS-28014:
-  name: "Matt Hoffman's Pro BMX 2 [Trade Demo]"
+  name: "Mat Hoffman's Pro BMX 2 [Trade Demo]"
   region: "NTSC-U"
 SLUS-28015:
   name: "Gungrave [Trade Demo]"

@@ -92,6 +92,13 @@
         </property>
        </widget>
       </item>
+      <item row="5" column="0" colspan="2">
+       <widget class="QCheckBox" name="allowMouseWheelChanges">
+        <property name="text">
+         <string>Allow Setting Changes On Scroll</string>
+        </property>
+       </widget>
+      </item>
       <item row="4" column="1">
        <widget class="QCheckBox" name="mouseLock">
         <property name="text">
@@ -269,6 +276,16 @@
          </widget>
         </item>
         <item>
+         <widget class="QToolButton" name="resetBackgroundOpacity">
+          <property name="toolTip">
+           <string>Reset</string>
+          </property>
+          <property name="icon">
+           <iconset theme="restart-line"/>
+          </property>
+         </widget>
+        </item>
+        <item>
          <widget class="QLabel" name="backgroundScaleLabel">
           <property name="sizePolicy">
            <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
@@ -416,6 +433,7 @@
   <tabstop>backgroundBrowse</tabstop>
   <tabstop>backgroundReset</tabstop>
   <tabstop>backgroundOpacity</tabstop>
+  <tabstop>resetBackgroundOpacity</tabstop>
   <tabstop>backgroundScale</tabstop>
   <tabstop>autoUpdateTag</tabstop>
   <tabstop>autoUpdateEnabled</tabstop>

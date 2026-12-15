@@ -2,10 +2,12 @@
 // SPDX-License-Identifier: GPL-3.0+
 
 #include <QtCore/QDir>
+#include <QtWidgets/QHBoxLayout>
 #include <QtWidgets/QInputDialog>
 #include <QtWidgets/QMenu>
 #include <QtWidgets/QMessageBox>
 #include <QtWidgets/QScrollArea>
+#include <QtWidgets/QToolButton>
 #include <algorithm>
 #include <array>
 #include "fmt/format.h"
@@ -166,6 +168,7 @@ void ControllerBindingWidget::onTypeChanged()
 	}
 
 	updateHeaderToolButtons();
+	QtUtils::InstallSettingsWheelFilter(this);
 
 	// no need to do this on first init, only changes
 	if (!is_initializing)
@@ -344,7 +347,7 @@ void ControllerMacroWidget::createWidgets(ControllerBindingWidget* parent)
 		m_ui.container->addWidget(m_macros[i]);
 
 		QListWidgetItem* item = new QListWidgetItem();
-		item->setIcon(QIcon::fromTheme(QStringLiteral("flashlight-line")));
+		item->setIcon(QIcon::fromTheme(QStringLiteral("lightning-fill")));
 		m_ui.portList->addItem(item);
 		updateListItem(i);
 	}
@@ -403,9 +406,9 @@ ControllerMacroEditWidget::ControllerMacroEditWidget(ControllerMacroWidget* pare
 	}
 
 	ControllerSettingWidgetBinder::BindWidgetToInputProfileNormalized(
-		dialog->getProfileSettingsInterface(), m_ui.pressure, section, fmt::format("Macro{}Pressure", index + 1u), 100.0f, 1.0f);
+		dialog->getProfileSettingsInterface(), m_ui.pressure, m_ui.resetPressure, section, fmt::format("Macro{}Pressure", index + 1u), 100.0f, 1.0f);
 	ControllerSettingWidgetBinder::BindWidgetToInputProfileNormalized(
-		dialog->getProfileSettingsInterface(), m_ui.deadzone, section, fmt::format("Macro{}Deadzone", index + 1u), 100.0f, 0.0f);
+		dialog->getProfileSettingsInterface(), m_ui.deadzone, m_ui.resetDeadzone, section, fmt::format("Macro{}Deadzone", index + 1u), 100.0f, 0.0f);
 	connect(m_ui.pressure, &QSlider::valueChanged, this, &ControllerMacroEditWidget::onPressureChanged);
 	connect(m_ui.deadzone, &QSlider::valueChanged, this, &ControllerMacroEditWidget::onDeadzoneChanged);
 	onPressureChanged();
@@ -641,10 +644,18 @@ void ControllerCustomSettingsWidget::createSettingWidgets(const char* translatio
 					sb->setPrefix(prefix);
 					sb->setSuffix(suffix);
 				}
+				QToolButton* reset_button = new QToolButton(widget_parent);
+				reset_button->setToolTip(tr("Reset"));
+				reset_button->setIcon(QIcon::fromTheme(QStringLiteral("restart-line")));
 				ControllerSettingWidgetBinder::BindWidgetToInputProfileInt(
-					sif, sb, m_config_section, std::move(key_name), si.IntegerDefaultValue());
+					sif, sb, reset_button, m_config_section, std::move(key_name), si.IntegerDefaultValue());
+
+				QHBoxLayout* hbox = new QHBoxLayout();
+				hbox->addWidget(sb, 1);
+				hbox->addWidget(reset_button);
+
 				layout->addWidget(new QLabel(qApp->translate(translation_ctx, si.display_name), widget_parent), current_row, 0);
-				layout->addWidget(sb, current_row, 1, 1, 3);
+				layout->addLayout(hbox, current_row, 1, 1, 3);
 				current_row++;
 			}
 			break;
@@ -680,10 +691,18 @@ void ControllerCustomSettingsWidget::createSettingWidgets(const char* translatio
 					sb->setSuffix(suffix);
 				}
 
+				QToolButton* reset_button = new QToolButton(widget_parent);
+				reset_button->setToolTip(tr("Reset"));
+				reset_button->setIcon(QIcon::fromTheme(QStringLiteral("restart-line")));
 				ControllerSettingWidgetBinder::BindWidgetToInputProfileFloat(
-					sif, sb, m_config_section, std::move(key_name), si.FloatDefaultValue(), si.multiplier);
+					sif, sb, reset_button, m_config_section, std::move(key_name), si.FloatDefaultValue(), si.multiplier);
+
+				QHBoxLayout* hbox = new QHBoxLayout();
+				hbox->addWidget(sb, 1);
+				hbox->addWidget(reset_button);
+
 				layout->addWidget(new QLabel(qApp->translate(translation_ctx, si.display_name), widget_parent), current_row, 0);
-				layout->addWidget(sb, current_row, 1, 1, 3);
+				layout->addLayout(hbox, current_row, 1, 1, 3);
 				current_row++;
 			}
 			break;
@@ -853,7 +872,7 @@ ControllerBindingWidget_Base::~ControllerBindingWidget_Base()
 
 QIcon ControllerBindingWidget_Base::getIcon() const
 {
-	return QIcon::fromTheme("controller-strike-line");
+	return QIcon::fromTheme("controller-strike-fill");
 }
 
 void ControllerBindingWidget_Base::initBindingWidgets()
@@ -923,7 +942,7 @@ ControllerBindingWidget_DualShock1::~ControllerBindingWidget_DualShock1()
 
 QIcon ControllerBindingWidget_DualShock1::getIcon() const
 {
-	return QIcon::fromTheme("controller-line");
+	return QIcon::fromTheme("controller-fill");
 }
 
 ControllerBindingWidget_Base* ControllerBindingWidget_DualShock1::createInstance(ControllerBindingWidget* parent)
@@ -945,7 +964,7 @@ ControllerBindingWidget_DualShock2::~ControllerBindingWidget_DualShock2()
 
 QIcon ControllerBindingWidget_DualShock2::getIcon() const
 {
-	return QIcon::fromTheme("controller-line");
+	return QIcon::fromTheme("controller-fill");
 }
 
 ControllerBindingWidget_Base* ControllerBindingWidget_DualShock2::createInstance(ControllerBindingWidget* parent)
@@ -1029,7 +1048,7 @@ ControllerBindingWidget_Popn::~ControllerBindingWidget_Popn()
 
 QIcon ControllerBindingWidget_Popn::getIcon() const
 {
-	return QIcon::fromTheme("Popn-line");
+	return QIcon::fromTheme("Popn-fill");
 }
 
 ControllerBindingWidget_Base* ControllerBindingWidget_Popn::createInstance(ControllerBindingWidget* parent)
@@ -1067,26 +1086,26 @@ USBDeviceWidget::~USBDeviceWidget() = default;
 QIcon USBDeviceWidget::getIcon() const
 {
 	static constexpr const char* icons[][2] = {
-		{"Pad", "wheel-line"}, // Wheel Device
+		{"Pad", "wheel-fill"}, // Wheel Device
 		{"Msd", "msd-line"}, // Mass Storage Device
 		{"singstar", "singstar-line"}, // Singstar
 		{"logitech_usbmic", "mic-line"}, // Logitech USB Mic
-		{"headset", "headset-line"}, // Logitech Headset Mic
-		{"hidkbd", "keyboard-2-line"}, // HID Keyboard
-		{"hidmouse", "mouse-line"}, // HID Mouse
+		{"headset", "headset-fill"}, // Logitech Headset Mic
+		{"hidkbd", "keyboard-fill"}, // HID Keyboard
+		{"hidmouse", "mouse-fill"}, // HID Mouse
 		{"RBDrumKit", "drum-line"}, // Rock Band Drum Kit
 		{"BuzzDevice", "buzz-controller-line"}, // Buzz Controller
 		{"TranceVibrator", "trance-vibrator-line"}, // Trance Vibrator
 		{"webcam", "eyetoy-line"}, // EyeToy
-		{"beatmania", "keyboard-2-line"}, // BeatMania Da Da Da!! (Konami Keyboard)
+		{"beatmania", "keyboard-fill"}, // BeatMania Da Da Da!! (Konami Keyboard)
 		{"seamic", "seamic-line"}, // SEGA Seamic
-		{"printer", "printer-line"}, // Printer
+		{"printer", "printer-fill"}, // Printer
 		{"Keyboardmania", "keyboardmania-line"}, // KeyboardMania
 		{"guncon2", "guncon2-line"}, // GunCon 2
 		{"DJTurntable", "dj-hero-line"}, // DJ Hero TurnTable
 		{"Gametrak", "gametrak-line"}, // Gametrak Device
-		{"RealPlay", "realplay-sphere-line"}, // RealPlay Device
-		{"TrainController", "train-line"} // Train Controller
+		{"RealPlay", "realplay-sphere-fill"}, // RealPlay Device
+		{"TrainController", "train-fill"} // Train Controller
 	};
 
 	for (size_t i = 0; i < std::size(icons); i++)
@@ -1154,6 +1173,7 @@ void USBDeviceWidget::populatePages()
 	}
 
 	updateHeaderToolButtons();
+	QtUtils::InstallSettingsWheelFilter(this);
 }
 
 void USBDeviceWidget::onTypeChanged()
@@ -1305,7 +1325,7 @@ USBBindingWidget::~USBBindingWidget()
 
 QIcon USBBindingWidget::getIcon() const
 {
-	return QIcon::fromTheme("controller-strike-line");
+	return QIcon::fromTheme("controller-strike-fill");
 }
 
 std::string USBBindingWidget::getBindingKey(const char* binding_name) const

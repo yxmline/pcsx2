@@ -137,11 +137,12 @@ InterfaceSettingsWidget::InterfaceSettingsWidget(SettingsWindow* settings_dialog
 		QtHost::GetDefaultThemeName(), "InterfaceSettingsWidget");
 	connect(m_ui.theme, &QComboBox::currentIndexChanged, [this]() { emit themeChanged(); });
 
-	SettingWidgetBinder::BindWidgetToFloatSetting(sif, m_ui.backgroundOpacity, "UI", "GameListBackgroundOpacity", 100.0f);
+	SettingWidgetBinder::BindWidgetToFloatSetting(sif, m_ui.backgroundOpacity, m_ui.resetBackgroundOpacity, "UI", "GameListBackgroundOpacity", 100.0f);
 	SettingWidgetBinder::BindWidgetToEnumSetting(sif, m_ui.backgroundScale, "UI", "GameListBackgroundMode", BACKGROUND_SCALE_NAMES, QtUtils::ScalingMode::Fit);
 	connect(m_ui.backgroundBrowse, &QPushButton::clicked, [this]() { onSetGameListBackgroundTriggered(); });
 	connect(m_ui.backgroundReset, &QPushButton::clicked, [this]() { onClearGameListBackgroundTriggered(); });
 	connect(m_ui.backgroundOpacity, &QSpinBox::editingFinished, [this]() { emit backgroundChanged(); });
+	connect(m_ui.resetBackgroundOpacity, &QToolButton::clicked, [this]() { emit backgroundChanged(); });
 	connect(m_ui.backgroundScale, &QComboBox::currentIndexChanged, [this]() { emit backgroundChanged(); });
 
 	populateLanguages();
@@ -152,6 +153,7 @@ InterfaceSettingsWidget::InterfaceSettingsWidget(SettingsWindow* settings_dialog
 	if (!dialog()->isPerGameSettings())
 	{
 		SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.pauseOnStart, "UI", "StartPaused", false);
+		SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.allowMouseWheelChanges, "UI", "AllowMouseWheelChanges", QtUtils::DEFAULT_ALLOW_WHEEL);
 	}
 
 	if (!dialog()->isPerGameSettings() && AutoUpdaterDialog::isSupported())
@@ -185,6 +187,7 @@ InterfaceSettingsWidget::InterfaceSettingsWidget(SettingsWindow* settings_dialog
 
 		// start paused doesn't make sense, because settings are applied after ELF load.
 		m_ui.pauseOnStart->setEnabled(false);
+		m_ui.allowMouseWheelChanges->hide();
 	}
 
 	dialog()->registerWidgetHelp(
@@ -249,6 +252,8 @@ InterfaceSettingsWidget::InterfaceSettingsWidget(SettingsWindow* settings_dialog
 
 	if (!dialog()->isPerGameSettings())
 	{
+		dialog()->registerWidgetHelp(m_ui.allowMouseWheelChanges, tr("Allow Setting Changes On Scroll"), QtUtils::DEFAULT_ALLOW_WHEEL ? tr("Checked") : tr("Unchecked"),
+			tr("Allows you to change settings with the mouse wheel."));
 		dialog()->registerWidgetHelp(m_ui.theme, tr("Theme"), tr("N/A"),
 			tr("Selects the color theme and styling for the PCSX2 user interface."));
 		dialog()->registerWidgetHelp(m_ui.language, tr("Language"), tr("System Default"),
