@@ -13891,8 +13891,6 @@ SLED-52441:
   region: "PAL-E"
   gameFixes:
     - VIFFIFOHack
-  speedHacks:
-    mtvu: 0
   gsHWFixes:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
@@ -13903,8 +13901,6 @@ SLED-52473:
   region: "PAL-E"
   gameFixes:
     - VIFFIFOHack
-  speedHacks:
-    mtvu: 0
   gsHWFixes:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
@@ -13915,8 +13911,6 @@ SLED-52474:
   region: "PAL-E"
   gameFixes:
     - VIFFIFOHack
-  speedHacks:
-    mtvu: 0
   gsHWFixes:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
@@ -14985,12 +14979,6 @@ SLES-50212:
 SLES-50213:
   name: "NFL Quarterback Club 2002"
   region: "PAL-E"
-  patches:
-    F64D1146:
-      content: |-
-        // Fix freezes caused by sceipusync.
-        patch=1,EE,0026918c,word,00000000
-        patch=1,EE,002690d4,word,00000000
 SLES-50214:
   name: "18 Wheeler - American Pro Trucker"
   region: "PAL-M4"
@@ -20306,8 +20294,6 @@ SLES-52388:
   compat: 5
   gameFixes:
     - VIFFIFOHack
-  speedHacks:
-    mtvu: 0
   gsHWFixes:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
@@ -23055,8 +23041,6 @@ SLES-53309:
   region: "PAL-M5"
   gameFixes:
     - VIFFIFOHack
-  speedHacks:
-    mtvu: 0
   gsHWFixes:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
@@ -32070,8 +32054,6 @@ SLKA-25175:
   region: "NTSC-K"
   gameFixes:
     - VIFFIFOHack
-  speedHacks:
-    mtvu: 0
   gsHWFixes:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
@@ -33885,6 +33867,8 @@ SLPM-20436:
   name: "Sakigake!! Otokojuku (SLPS-20436 ?)"
   region: "NTSC-J"
   compat: 5
+  gameFixes:
+    - XGKickHack # Fixes incorrect grey skin rendering.
 SLPM-55001:
   name: "Def Jam - VENDETTA [EA:SY! 1980]"
   name-sort: "でふ じゃむ ヴぇんでった [EA:SY! 1980]"
@@ -48551,13 +48535,6 @@ SLPM-66163:
   name-sort: "ふううらいき2"
   name-en: "Fuuraiki 2"
   region: "NTSC-J"
-  patches:
-    FDF6D8C2:
-      content: |-
-        author=Prafull
-        // Skip sceipusync
-        // Fixes hang before going ingame
-        patch=1,EE,002324dc,word,00000000
 SLPM-66164:
   name: "魔砲使い黒姫"
   name-sort: "まほうつかいくろひめ"
@@ -50466,13 +50443,6 @@ SLPM-66458:
   name-sort: "ふううらいき"
   name-en: "Fuuraiki"
   region: "NTSC-J"
-  patches:
-    37CA944E:
-      content: |-
-        author=Prafull
-        // Skip sceipusync
-        // Fixes hang before going ingame
-        patch=1,EE,0023122c,word,00000000
 SLPM-66459:
   name: "ZERO PILOT ・零"
   name-sort: "ぜろぱいろっと ぜろ"
@@ -57475,6 +57445,8 @@ SLPS-20436:
   name-sort: "さきがけ！！おとこじゅく"
   name-en: "Sakigake!! Otokojuku"
   region: "NTSC-J"
+  gameFixes:
+    - XGKickHack # Fixes incorrect grey skin rendering.
 SLPS-20439:
   name: "SIMPLE2000シリーズ Vol.79 アッコにおまかせ！ THE パーティークイズ"
   name-sort: "しんぷる2000しりーず Vol.  79 あっこにおまかせ！ THE ぱーてぃーくいず"
@@ -65774,12 +65746,6 @@ SLUS-20153:
 SLUS-20154:
   name: "NFL Quarterback Club 2002"
   region: "NTSC-U"
-  patches:
-    F3773B92:
-      content: |-
-        // Fix freezes caused by sceipusync.
-        patch=1,EE,0026918c,word,00000000
-        patch=1,EE,002690d4,word,00000000
 SLUS-20158:
   name: "Heroes of Might and Magic - Quest for the DragonBone Staff"
   region: "NTSC-U"
@@ -68387,8 +68353,6 @@ SLUS-20668:
   compat: 5
   gameFixes:
     - VIFFIFOHack
-  speedHacks:
-    mtvu: 0
   gsHWFixes:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
@@ -76118,8 +76082,6 @@ SLUS-28040:
   region: "NTSC-U"
   gameFixes:
     - VIFFIFOHack
-  speedHacks:
-    mtvu: 0
   gsHWFixes:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
@@ -76574,8 +76536,6 @@ SLUS-29107:
   region: "NTSC-U"
   gameFixes:
     - VIFFIFOHack
-  speedHacks:
-    mtvu: 0
   gsHWFixes:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
