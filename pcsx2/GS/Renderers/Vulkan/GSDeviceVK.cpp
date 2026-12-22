@@ -5419,7 +5419,7 @@ VkPipeline GSDeviceVK::CreateTFXPipeline(const PipelineSelector& p)
 			VK_BLEND_FACTOR_ONE, VK_BLEND_FACTOR_ZERO, VK_BLEND_OP_ADD, p.cms.wrgba);
 	}
 
-	if (m_features.framebuffer_fetch && (p.IsRTFeedbackLoop() || (p.ds_as_rt && p.IsDepthFeedbackLoop())))
+	if (p.IsRTFeedbackLoop() || (p.ds_as_rt && p.IsDepthFeedbackLoop()))
 	{
 		// Tests have shown that it's faster to just enable rast order on the entire pass, rather than alternating
 		// between turning it on and off for different draws, and adding the required barrier between non-rast-order
@@ -6452,7 +6452,7 @@ void GSDeviceVK::RenderHW(GSHWDrawConfig& config)
 		{
 			ExternalFeedbackBarrier(static_cast<GSTextureVK*>(config.ds));
 
-			if (!(config.rt && config.IsFeedbackLoopDepth(config.ps)))
+			if (!(config.rt && config.IsFeedbackLoopRT(config.ps)))
 				config.require_one_barrier = false; // We don't need another barrier for RT.
 		}
 	}
@@ -6829,8 +6829,8 @@ void GSDeviceVK::RenderHW(GSHWDrawConfig& config)
 			pipe.IsDepthFeedbackLoop() ? depth_for_barrier : nullptr,
 			config.require_one_barrier, config.require_full_barrier);
 
-	// blend second pass
-	if (config.blend_multi_pass.enable)
+	// Blend multi pass.
+	if (config.blend_multi_pass.blend.IsEffective(config.colormask))
 	{
 		if (config.blend_multi_pass.blend.constant_enable)
 			SetBlendConstants(config.blend_multi_pass.blend.constant);
@@ -6840,15 +6840,14 @@ void GSDeviceVK::RenderHW(GSHWDrawConfig& config)
 		pipe.ps.blend_hw = config.blend_multi_pass.blend_hw;
 		pipe.ps.dither = config.blend_multi_pass.dither;
 		if (BindDrawPipeline(pipe))
-		{
-			// TODO: This probably should have barriers, in case we want to use it conditionally.
 			Draw(config);
-		}
 	}
 
-	// and the alpha pass
+	// Alpha second pass.
 	if (config.alpha_second_pass.enable)
 	{
+		// TODO: BLend multipass expansion.
+
 		// cbuffer will definitely be dirty if aref changes, no need to check it
 		if (config.cb_ps.FogColor_AREF.a != config.alpha_second_pass.ps_aref)
 		{
@@ -6948,7 +6947,7 @@ void GSDeviceVK::UpdateHWPipelineSelector(GSHWDrawConfig& config, PipelineSelect
 		if (config.IsFeedbackLoopDepth(config.ps))
 			flags |= FeedbackLoopFlags::ReadAndWriteDepth;
 	}
-	if (pipe.ds && !(pipe.feedback_loop_flags & FeedbackLoopFlags::ReadAndWriteDepth) &&
+	if (pipe.ds && !(flags & FeedbackLoopFlags::ReadAndWriteDepth) &&
 		config.tex && config.tex == config.ds)
 	{
 		// Depth sampling with no depth write (otherwise would need barrier).
